@@ -17,8 +17,8 @@ Thank you for your interest in contributing to **RAGSQL**! Bug reports, document
 RAGSQL uses Python 3.11+ and [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/<your-username>/new_rag_sql.git
-cd new_rag_sql
+git clone https://github.com/<your-username>/ragsql.git
+cd ragsql
 uv sync --extra dev
 ```
 

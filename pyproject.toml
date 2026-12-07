@@ -28,9 +28,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/jinwoo1125/new_rag_sql"
-Repository = "https://github.com/jinwoo1125/new_rag_sql"
-Issues = "https://github.com/jinwoo1125/new_rag_sql/issues"
+Homepage = "https://github.com/jinwoo1125/ragsql"
+Repository = "https://github.com/jinwoo1125/ragsql"
+Issues = "https://github.com/jinwoo1125/ragsql/issues"
 
 [project.scripts]
 ragsql = "ragsql.cli:main"

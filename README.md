@@ -59,8 +59,8 @@ Relational databases are fast and easy to reason about because developers declar
 RAGSQL is not published on PyPI yet. Install it from source:
 
 ```bash
-git clone https://github.com/jinwoo1125/new_rag_sql.git
-cd new_rag_sql
+git clone https://github.com/jinwoo1125/ragsql.git
+cd ragsql
 uv sync                  # core
 uv sync --extra mcp      # core + MCP server
 ```
@@ -68,9 +68,9 @@ uv sync --extra mcp      # core + MCP server
 Or install directly from GitHub with pip:
 
 ```bash
-pip install "git+https://github.com/jinwoo1125/new_rag_sql.git"
+pip install "git+https://github.com/jinwoo1125/ragsql.git"
 # with the MCP server:
-pip install "ragsql[mcp] @ git+https://github.com/jinwoo1125/new_rag_sql.git"
+pip install "ragsql[mcp] @ git+https://github.com/jinwoo1125/ragsql.git"
 ```
 
 ## Quickstart (1 Minute)
@@ -187,12 +187,12 @@ uv run ragsql --allow-outside-root
 
 RAGSQL ships with a local **stdio MCP server** (`ragsql mcp`) that exposes a single `execute(sql)` tool with embedded syntax documentation so AI agents can ingest, query, and profile RAG collections out of the box (no open network ports).
 
-It needs the optional `mcp` extra (see [Installation](#installation)). Replace `/path/to/new_rag_sql` with the folder you cloned. The server runs in that folder, so `INGEST` paths resolve there (add `--allow-outside-root` to read other folders).
+It needs the optional `mcp` extra (see [Installation](#installation)). Replace `/path/to/ragsql` with the folder you cloned. The server runs in that folder, so `INGEST` paths resolve there (add `--allow-outside-root` to read other folders).
 
 ### Claude Code
 
 ```bash
-claude mcp add ragsql -- uv --directory /path/to/new_rag_sql run --extra mcp ragsql mcp --db ./ragsql.duckdb
+claude mcp add ragsql -- uv --directory /path/to/ragsql run --extra mcp ragsql mcp --db ./ragsql.duckdb
 ```
 
 ### Antigravity (`~/.gemini/config/mcp_config.json`) & Claude Desktop
@@ -204,7 +204,7 @@ claude mcp add ragsql -- uv --directory /path/to/new_rag_sql run --extra mcp rag
       "command": "uv",
       "args": [
         "--directory",
-        "/path/to/new_rag_sql",
+        "/path/to/ragsql",
         "run",
         "--extra",
         "mcp",
@@ -317,7 +317,7 @@ Each mode runs the 10 distinct queries once on its own fresh engine, so the sema
 
 > **Result**: on cold queries the optimizer is **1.35x faster**; repeated queries are served from the semantic cache **3.82x faster**. Recall@3 and MRR are unchanged on this corpus. This is a synthetic corpus with a mock embedder and reranker, so Recall and latency with real embedding/LLM models will differ (savings grow when a custom remote/GPU reranker or LLM API is plugged in).
 
-Ran it with Ollama or another real model? Please share your numbers in the [Community Benchmarks thread (#17)](https://github.com/jinwoo1125/new_rag_sql/issues/17).
+Ran it with Ollama or another real model? Please share your numbers in the [Community Benchmarks thread (#17)](https://github.com/jinwoo1125/ragsql/issues/17).
 
 ---
 

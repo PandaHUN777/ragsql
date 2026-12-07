@@ -59,8 +59,8 @@
 RAGSQL은 아직 PyPI에 배포되지 않았습니다. 소스에서 설치하세요.
 
 ```bash
-git clone https://github.com/jinwoo1125/new_rag_sql.git
-cd new_rag_sql
+git clone https://github.com/jinwoo1125/ragsql.git
+cd ragsql
 uv sync                  # 기본
 uv sync --extra mcp      # 기본 + MCP 서버
 ```
@@ -68,9 +68,9 @@ uv sync --extra mcp      # 기본 + MCP 서버
 또는 pip로 GitHub에서 바로 설치할 수 있습니다.
 
 ```bash
-pip install "git+https://github.com/jinwoo1125/new_rag_sql.git"
+pip install "git+https://github.com/jinwoo1125/ragsql.git"
 # MCP 서버 포함:
-pip install "ragsql[mcp] @ git+https://github.com/jinwoo1125/new_rag_sql.git"
+pip install "ragsql[mcp] @ git+https://github.com/jinwoo1125/ragsql.git"
 ```
 
 ## 빠른 시작 (1분)
@@ -187,12 +187,12 @@ uv run ragsql --allow-outside-root
 
 RAGSQL은 로컬 **stdio MCP 서버**(`ragsql mcp`)를 제공합니다. 문법 문서가 포함된 `execute(sql)` 도구 하나를 노출하므로, AI 에이전트가 별도 설정 없이 RAG 컬렉션을 적재·조회·프로파일링할 수 있습니다(네트워크 포트를 열지 않음).
 
-선택 의존성 `mcp`가 필요합니다([설치](#설치) 참고). `/path/to/new_rag_sql`을 clone한 폴더 경로로 바꾸세요. 서버는 그 폴더에서 실행되므로 `INGEST` 경로도 그 폴더를 기준으로 해석됩니다(다른 폴더를 읽으려면 `--allow-outside-root` 추가).
+선택 의존성 `mcp`가 필요합니다([설치](#설치) 참고). `/path/to/ragsql`을 clone한 폴더 경로로 바꾸세요. 서버는 그 폴더에서 실행되므로 `INGEST` 경로도 그 폴더를 기준으로 해석됩니다(다른 폴더를 읽으려면 `--allow-outside-root` 추가).
 
 ### Claude Code
 
 ```bash
-claude mcp add ragsql -- uv --directory /path/to/new_rag_sql run --extra mcp ragsql mcp --db ./ragsql.duckdb
+claude mcp add ragsql -- uv --directory /path/to/ragsql run --extra mcp ragsql mcp --db ./ragsql.duckdb
 ```
 
 ### Antigravity (`~/.gemini/config/mcp_config.json`) & Claude Desktop
@@ -204,7 +204,7 @@ claude mcp add ragsql -- uv --directory /path/to/new_rag_sql run --extra mcp rag
       "command": "uv",
       "args": [
         "--directory",
-        "/path/to/new_rag_sql",
+        "/path/to/ragsql",
         "run",
         "--extra",
         "mcp",
@@ -317,7 +317,7 @@ uv run python benchmarks/run_eval.py --provider ollama --embed-model nomic-embed
 
 > **결과**: 콜드 질의에서 옵티마이저는 **1.35배 빠르고**, 반복 질의는 시맨틱 캐시 덕분에 **3.82배 빠릅니다**. 이 코퍼스에서 Recall@3과 MRR은 변하지 않았습니다. 합성 코퍼스와 mock 임베더·리랭커 기준이므로 실제 임베딩/LLM 모델에서는 Recall과 지연 시간이 다를 수 있습니다(직접 구현한 원격·GPU 리랭커나 LLM API를 연결하면 절감 효과가 더 커집니다).
 
-Ollama나 다른 실제 모델로 돌려 보셨나요? [커뮤니티 벤치마크 스레드(#17)](https://github.com/jinwoo1125/new_rag_sql/issues/17)에 댓글로 결과를 공유해 주세요.
+Ollama나 다른 실제 모델로 돌려 보셨나요? [커뮤니티 벤치마크 스레드(#17)](https://github.com/jinwoo1125/ragsql/issues/17)에 댓글로 결과를 공유해 주세요.
 
 ---
 
