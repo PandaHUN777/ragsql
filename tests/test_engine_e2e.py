@@ -192,6 +192,33 @@ def test_adaptive_rerank_skips_when_optimized_and_runs_when_unoptimized(tmp_path
     engine.close()
 
 
+@pytest.mark.parametrize("optimize", [False, True])
+@pytest.mark.parametrize("expected_rows", [0, 1])
+def test_small_candidate_set_is_not_an_adaptive_rerank_skip(
+    tmp_path: Path, optimize: bool, expected_rows: int
+) -> None:
+    (tmp_path / "example.md").write_text("apple banana", encoding="utf-8")
+    engine = Engine(base_dir=tmp_path)
+    try:
+        engine.execute("INGEST FROM 'example.md' INTO docs WITH METADATA (active = true);")
+        active = "true" if expected_rows else "false"
+        result = engine.execute(
+            "EXPLAIN ANALYZE SELECT chunk_id FROM docs "
+            f"WHERE active = {active} AND content KEYWORD MATCH 'apple' LIMIT 5 RERANK TOP 2;",
+            optimize=optimize,
+        )
+        assert isinstance(result, ExplainResult)
+        assert isinstance(result.result, QueryResult)
+        assert len(result.result.rows) == expected_rows
+        assert any(
+            step.name == "Rerank" and step.detail == "skipped (<= 1 candidate)"
+            for step in result.steps
+        )
+        assert result.result.rerank_skipped is False
+    finally:
+        engine.close()
+
+
 # --- Stage 2 regressions: cache correctness (M2/M3), execution order (M4),
 # adaptive rerank scale (M6), embed model + re-ingest integrity (M7) ---
 

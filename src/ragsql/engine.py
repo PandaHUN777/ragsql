@@ -489,7 +489,8 @@ class Engine:
                         output_count=len(sliced),
                     )
                 )
-            return sliced, True
+            # Too few candidates is not a skip by the adaptive optimizer.
+            return sliced, False
 
         if plan.adaptive_rerank and plan.adaptive_rerank_margin is not None:
             # hits arrive sorted by retrieval score (ORDER BY runs after rerank). The gap is
